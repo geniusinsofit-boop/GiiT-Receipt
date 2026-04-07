@@ -1,0 +1,333 @@
+{% extends "base.html" %}
+
+{% block title %}GiiT Receipt Generator{% endblock %}
+
+{% block content %}
+<section class="panel card" id="receipt-generator">
+  <div class="section-header">
+    <div>
+      <h2>Receipt Generator</h2>
+      <p>Create branded, downloadable GiiT receipts with automatic numbering.</p>
+    </div>
+  </div>
+
+  <form action="/generate" method="post" class="receipt-form">
+    <label for="name">Client Name</label>
+    <input id="name" name="name" type="text" required />
+
+    <label for="phone">Phone</label>
+    <input id="phone" name="phone" type="text" placeholder="+256 7XX XXX XXX" />
+
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" placeholder="client@example.com" />
+
+    <label for="program">Program / Course</label>
+    <select id="program" name="program">
+      <option value="Problem-Solving and Critical Thinking">Problem-Solving and Critical Thinking</option>
+      <option value="Coding and Puzzle-Solving">Coding and Puzzle-Solving</option>
+      <option value="Design Thinking and Creativity">Design Thinking and Creativity</option>
+      <option value="Innovation and Creativity">Innovation and Creativity</option>
+      <option value="Computer Basics for Beginners">Computer Basics for Beginners</option>
+      <option value="AI for Kids">AI for Kids</option>
+      <option value="Scratch Programming for Beginners">Scratch Programming for Beginners</option>
+      <option value="HTML & CSS for Beginners">HTML & CSS for Beginners</option>
+      <option value="JavaScript for Beginners">JavaScript for Beginners</option>
+      <option value="Python for Beginners">Python for Beginners</option>
+      <option value="Python for Data Science">Python for Data Science</option>
+      <option value="Python for Machine Learning">Python for Machine Learning</option>
+      <option value="React Development">React Development</option>
+      <option value="AI Fundamentals">AI Fundamentals</option>
+      <option value="Mobile App Development">Mobile App Development</option>
+      <option value="Story Telling for Kids">Story Telling for Kids</option>
+      <option value="Python Comprehensive Program">Python Comprehensive Program</option>
+      <option value="Full Stack Web Development">Full Stack Web Development</option>
+      <option value="AI & Machine Learning Comprehensive">AI & Machine Learning Comprehensive</option>
+      <option value="Python Full Stack Master Program">Python Full Stack Master Program</option>
+      <option value="Full Stack Web Development Master">Full Stack Web Development Master</option>
+      <option value="AI & Machine Learning Master Program">AI & Machine Learning Master Program</option>
+      <option value="Mobile Development Master Program">Mobile Development Master Program</option>
+      <option value="Introduction to Artificial Intelligence and Machine Learning with Mblock">Introduction to Artificial Intelligence and Machine Learning with Mblock</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <label for="payment_method">Payment Method</label>
+    <select id="payment_method" name="payment_method">
+      <option value="Cash">Cash</option>
+      <option value="Mobile Money">Mobile Money</option>
+      <option value="Bank Transfer">Bank Transfer</option>
+      <option value="Card">Card</option>
+    </select>
+
+    <label for="amount">Amount (UGX)</label>
+    <input id="amount" name="amount" type="number" step="0.01" required />
+
+    <button type="submit">Generate Receipt</button>
+  </form>
+</section>
+
+<section class="tools-area">
+  <div class="section-header">
+    <div>
+      <h2>GiiT Finance & Payroll Toolkit</h2>
+      <p>Built-in tools for pricing, payroll, taxes, invoices, and financial planning.</p>
+    </div>
+  </div>
+
+  <div id="tool-placeholder" class="tool-placeholder">
+    <p>Select a calculator or builder from the sidebar to open it.</p>
+  </div>
+
+  <div class="tool-grid">
+    <article class="tool-card" id="markup">
+      <h4>Markup Calculator</h4>
+      <form id="markup-form">
+        <label>Cost (UGX)</label>
+        <input id="markup-cost" type="number" step="0.01" required />
+        <label>Markup %</label>
+        <input id="markup-rate" type="number" step="0.01" value="25" required />
+        <button type="submit">Calculate</button>
+      </form>
+      <div id="markup-result" class="result-box"></div>
+    </article>
+
+    <article class="tool-card" id="forecast">
+      <h4>Revenue Forecast</h4>
+      <form id="forecast-form">
+        <label>Current Revenue (UGX)</label>
+        <input id="forecast-revenue" type="number" step="0.01" value="1000000" required />
+        <label>Growth % per month</label>
+        <input id="forecast-growth" type="number" step="0.01" value="10" required />
+        <label>Months</label>
+        <input id="forecast-months" type="number" value="6" required />
+        <button type="submit">Forecast</button>
+      </form>
+      <div id="forecast-result" class="result-box"></div>
+    </article>
+
+    <article class="tool-card" id="invoice-estimate">
+      <h4>Invoice / Estimate Generator</h4>
+      <form id="estimate-form">
+        <label>Type</label>
+        <select id="estimate-type">
+          <option>Invoice</option>
+          <option>Estimate</option>
+        </select>
+        <label>Client</label>
+        <input id="estimate-client" type="text" required />
+        <label>Item / Service</label>
+        <input id="estimate-item" type="text" required />
+        <label>Quantity</label>
+        <input id="estimate-qty" type="number" value="1" required />
+        <label>Unit Price (UGX)</label>
+        <input id="estimate-unit" type="number" step="0.01" value="100000" required />
+        <button type="submit">Generate Preview</button>
+      </form>
+      <div id="estimate-result" class="result-box"></div>
+    </article>
+
+    <article class="tool-card" id="gst">
+      <h4>India GST Calculator</h4>
+      <form id="gst-form">
+        <label>Amount (UGX)</label>
+        <input id="gst-amount" type="number" step="0.01" required />
+        <label>GST %</label>
+        <input id="gst-rate" type="number" step="0.01" value="18" required />
+        <button type="submit">Calculate</button>
+      </form>
+      <div id="gst-result" class="result-box"></div>
+    </article>
+
+    <article class="tool-card" id="vat">
+      <h4>UK VAT Calculator</h4>
+      <form id="vat-form">
+        <label>Amount (UGX)</label>
+        <input id="vat-amount" type="number" step="0.01" required />
+        <label>VAT %</label>
+        <input id="vat-rate" type="number" step="0.01" value="20" required />
+        <label>Mode</label>
+        <select id="vat-mode">
+          <option value="exclusive">Exclusive</option>
+          <option value="inclusive">Inclusive</option>
+        </select>
+        <button type="submit">Calculate</button>
+      </form>
+      <div id="vat-result" class="result-box"></div>
+    </article>
+
+    <article class="tool-card" id="paycheck">
+      <h4>Paycheck Calculator</h4>
+      <form id="paycheck-form">
+        <label>Gross Salary (UGX)</label>
+        <input id="paycheck-gross" type="number" step="0.01" required />
+        <label>Tax %</label>
+        <input id="paycheck-tax" type="number" step="0.01" value="20" required />
+        <label>Deductions (UGX)</label>
+        <input id="paycheck-deductions" type="number" step="0.01" value="0" required />
+        <button type="submit">Calculate</button>
+      </form>
+      <div id="paycheck-result" class="result-box"></div>
+    </article>
+
+    <article class="tool-card" id="flatrate">
+      <h4>UK Flat Rate Calculator</h4>
+      <form id="flatrate-form">
+        <label>Annual Turnover (UGX)</label>
+        <input id="flatrate-turnover" type="number" step="0.01" required />
+        <label>Flat Rate %</label>
+        <input id="flatrate-rate" type="number" step="0.01" value="10" required />
+        <button type="submit">Calculate</button>
+      </form>
+      <div id="flatrate-result" class="result-box"></div>
+    </article>
+
+    <article class="tool-card" id="corp">
+      <h4>UK Corporation Tax Calculator</h4>
+      <form id="corp-form">
+        <label>Profit (UGX)</label>
+        <input id="corp-profit" type="number" step="0.01" required />
+        <label>Tax Rate %</label>
+        <input id="corp-rate" type="number" step="0.01" value="19" required />
+        <button type="submit">Calculate</button>
+      </form>
+      <div id="corp-result" class="result-box"></div>
+    </article>
+
+    <article class="tool-card" id="furlough">
+      <h4>HMRC Furlough Claim Calculator</h4>
+      <form id="furlough-form">
+        <label>Hours</label>
+        <input id="furlough-hours" type="number" step="0.01" required />
+        <label>Hourly Wage (UGX)</label>
+        <input id="furlough-wage" type="number" step="0.01" required />
+        <label>Claim %</label>
+        <input id="furlough-percent" type="number" step="0.01" value="80" required />
+        <button type="submit">Calculate</button>
+      </form>
+      <div id="furlough-result" class="result-box"></div>
+    </article>
+
+    <article class="tool-card" id="incometax">
+      <h4>Income Tax Calculator</h4>
+      <form id="incometax-form">
+        <label>Annual Income (UGX)</label>
+        <input id="incometax-salary" type="number" step="0.01" required />
+        <button type="submit">Estimate</button>
+      </form>
+      <div id="incometax-result" class="result-box"></div>
+    </article>
+
+    <article class="tool-card" id="projectestimate">
+      <h4>Project Cost Estimate Calculator</h4>
+      <form id="projectestimate-form">
+        <label>Hours</label>
+        <input id="estimate-hours" type="number" step="0.01" required />
+        <label>Hourly Rate (UGX)</label>
+        <input id="estimate-rate" type="number" step="0.01" required />
+        <label>Other Expenses (UGX)</label>
+        <input id="estimate-expenses" type="number" step="0.01" value="0" required />
+        <label>Margin %</label>
+        <input id="estimate-margin" type="number" step="0.01" value="20" required />
+        <button type="submit">Calculate</button>
+      </form>
+      <div id="projectestimate-result" class="result-box"></div>
+    </article>
+
+    <article class="tool-card" id="w9">
+      <h4>Form W-9 Generator</h4>
+      <form id="w9-form">
+        <label>Name</label>
+        <input id="w9-name" type="text" required />
+        <label>Address</label>
+        <input id="w9-address" type="text" required />
+        <label>TIN</label>
+        <input id="w9-tin" type="text" required />
+        <button type="submit">Preview</button>
+      </form>
+      <div id="w9-result" class="result-box"></div>
+    </article>
+
+    <article class="tool-card" id="payslip">
+      <h4>Payslip Generator</h4>
+      <form id="payslip-form">
+        <label>Employee Name</label>
+        <input id="payslip-name" type="text" required />
+        <label>Gross Pay (UGX)</label>
+        <input id="payslip-gross" type="number" step="0.01" required />
+        <label>Deductions (UGX)</label>
+        <input id="payslip-deductions" type="number" step="0.01" value="0" required />
+        <button type="submit">Preview</button>
+      </form>
+      <div id="payslip-result" class="result-box"></div>
+    </article>
+
+    <article class="tool-card" id="nps">
+      <h4>NPS Calculator</h4>
+      <form id="nps-form">
+        <label>Promoters</label>
+        <input id="nps-promoters" type="number" value="0" required />
+        <label>Passives</label>
+        <input id="nps-passives" type="number" value="0" required />
+        <label>Detractors</label>
+        <input id="nps-detractors" type="number" value="0" required />
+        <button type="submit">Calculate</button>
+      </form>
+      <div id="nps-result" class="result-box"></div>
+    </article>
+
+    <article class="tool-card" id="eps">
+      <h4>EPS Pension Calculator</h4>
+      <form id="eps-form">
+        <label>Net Profit (UGX)</label>
+        <input id="eps-profit" type="number" step="0.01" required />
+        <label>Total Shares</label>
+        <input id="eps-shares" type="number" step="1" required />
+        <button type="submit">Calculate</button>
+      </form>
+      <div id="eps-result" class="result-box"></div>
+    </article>
+
+    <article class="tool-card" id="gratuity">
+      <h4>Gratuity Calculator</h4>
+      <form id="gratuity-form">
+        <label>Monthly Salary (UGX)</label>
+        <input id="gratuity-salary" type="number" step="0.01" required />
+        <label>Years of Service</label>
+        <input id="gratuity-years" type="number" step="0.1" required />
+        <button type="submit">Calculate</button>
+      </form>
+      <div id="gratuity-result" class="result-box"></div>
+    </article>
+
+    <article class="tool-card" id="bonus">
+      <h4>Statutory Bonus Calculator</h4>
+      <form id="bonus-form">
+        <label>Salary (UGX)</label>
+        <input id="bonus-salary" type="number" step="0.01" required />
+        <label>Bonus Rate %</label>
+        <input id="bonus-rate" type="number" step="0.01" value="8.33" required />
+        <button type="submit">Calculate</button>
+      </form>
+      <div id="bonus-result" class="result-box"></div>
+    </article>
+
+    <article class="tool-card" id="hra">
+      <h4>HRA Exemption Calculator</h4>
+      <form id="hra-form">
+        <label>Basic Salary (UGX)</label>
+        <input id="hra-salary" type="number" step="0.01" required />
+        <label>HRA Received (UGX)</label>
+        <input id="hra-amount" type="number" step="0.01" required />
+        <label>Rent Paid (UGX)</label>
+        <input id="hra-rent" type="number" step="0.01" required />
+        <label>City Type</label>
+        <select id="hra-city">
+          <option value="metro">Metro</option>
+          <option value="nonmetro">Non-metro</option>
+        </select>
+        <button type="submit">Calculate</button>
+      </form>
+      <div id="hra-result" class="result-box"></div>
+    </article>
+  </div>
+</section>
+{% endblock %}

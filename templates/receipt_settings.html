@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Receipt Settings{% endblock %}
+
+{% block content %}
+<section class="panel card">
+  <div class="section-header">
+    <div>
+      <h2>Receipt Settings</h2>
+      <p>Control output appearance, copies, logo, and fonts for GiiT receipts.</p>
+    </div>
+  </div>
+
+  <form method="post" enctype="multipart/form-data" class="receipt-form receipt-form-compact">
+    <label for="copies">Number of Copies</label>
+    <input id="copies" name="copies" type="number" min="1" value="{{ settings.copies }}" />
+
+    <label for="logo">Company Logo</label>
+    <input id="logo" name="logo" type="file" accept="image/*" />
+    {% if settings.logo_path %}
+    <p>Current logo: {{ settings.logo_path }}</p>
+    {% endif %}
+
+    <label for="font_type">Font Family</label>
+    <select id="font_type" name="font_type">
+      <option value="Arial" {% if settings.font_type == "Arial" %}selected{% endif %}>Arial</option>
+      <option value="Helvetica" {% if settings.font_type == "Helvetica" %}selected{% endif %}>Helvetica</option>
+      <option value="Times New Roman" {% if settings.font_type == "Times New Roman" %}selected{% endif %}>Times New Roman</option>
+      <option value="Georgia" {% if settings.font_type == "Georgia" %}selected{% endif %}>Georgia</option>
+    </select>
+
+    <label for="font_size">Font Size</label>
+    <input id="font_size" name="font_size" type="number" min="8" max="24" value="{{ settings.font_size }}" />
+
+    <label for="font_color">Font Color</label>
+    <input id="font_color" name="font_color" type="color" value="{{ settings.font_color }}" />
+
+    <h3>Email / SMTP Settings</h3>
+    <p class="help-text">Configure SMTP settings so receipts can be shared as PDF attachments by email.</p>
+
+    <label for="smtp_server">SMTP Server</label>
+    <input id="smtp_server" name="smtp_server" type="text" value="{{ settings.smtp_server }}" placeholder="smtp.gmail.com" />
+
+    <label for="smtp_port">SMTP Port</label>
+    <input id="smtp_port" name="smtp_port" type="number" min="1" value="{{ settings.smtp_port }}" />
+
+    <label for="smtp_username">SMTP Username</label>
+    <input id="smtp_username" name="smtp_username" type="text" value="{{ settings.smtp_username }}" />
+
+    <label for="smtp_password">SMTP Password</label>
+    <input id="smtp_password" name="smtp_password" type="password" value="{{ settings.smtp_password }}" autocomplete="new-password" />
+
+    <label for="smtp_from_email">From Email</label>
+    <input id="smtp_from_email" name="smtp_from_email" type="email" value="{{ settings.smtp_from_email }}" placeholder="sender@example.com" />
+
+    <label class="checkbox-label">
+      <input id="smtp_use_tls" name="smtp_use_tls" type="checkbox" {% if settings.smtp_use_tls in ["true", "1", "yes", "on"] %}checked{% endif %} />
+      Use TLS
+    </label>
+
+    <label class="checkbox-label">
+      <input id="smtp_use_ssl" name="smtp_use_ssl" type="checkbox" {% if settings.smtp_use_ssl in ["true", "1", "yes", "on"] %}checked{% endif %} />
+      Use SSL
+    </label>
+
+    <button type="submit">Apply Settings</button>
+  </form>
+</section>
+{% endblock %}

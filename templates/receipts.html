@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Receipt Records{% endblock %}
+
+{% block content %}
+<section class="panel card">
+  <div class="section-header">
+    <div>
+      <h2>Receipt Records</h2>
+      <p>Manage generated receipts with download, edit, and delete operations.</p>
+    </div>
+  </div>
+
+  <div class="table-panel">
+    <h3>All Receipts</h3>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Receipt #</th>
+            <th>Client</th>
+            <th>Program</th>
+            <th>Payment</th>
+            <th>Amount</th>
+            <th>Paid</th>
+            <th>Balance</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for id, receipt_no, name, program, payment_method, amount, amount_paid, balance, created_at in receipts %}
+          <tr>
+            <td>{{ receipt_no }}</td>
+            <td>{{ name }}</td>
+            <td>{{ program }}</td>
+            <td>{{ payment_method }}</td>
+            <td>UGX {{ "%.2f" | format(amount) }}</td>
+            <td>UGX {{ "%.2f" | format(amount_paid or 0) }}</td>
+            <td>UGX {{ "%.2f" | format(balance or 0) }}</td>
+            <td>{{ created_at }}</td>
+            <td>
+              <a href="{{ url_for('receipt_preview', receipt_id=id) }}" class="button-secondary">Preview</a>
+              <a href="{{ url_for('download_receipt', receipt_id=id) }}" class="button-secondary">Download</a>
+              <a href="{{ url_for('edit_receipt', receipt_id=id) }}" class="button-secondary">Edit</a>
+              <form class="inline-form" method="post" action="{{ url_for('delete_receipt', receipt_id=id) }}" onsubmit="return confirm('Delete this receipt?');">
+                <button type="submit" class="button-danger">Delete</button>
+              </form>
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="7">No receipts have been generated yet.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,233 @@
+{% extends "base.html" %}
+
+{% block title %}{{ feature_title }}{% endblock %}
+
+{% block content %}
+<section class="panel card">
+  <div class="section-header">
+    <div>
+      <h2>{{ feature_title }}</h2>
+      <p>{{ feature_description }}</p>
+    </div>
+  </div>
+
+  <div class="feature-page-layout">
+    <div class="tool-content">
+      {% if feature_id == 'markup' %}
+        <form id="markup-form" class="receipt-form">
+        <label for="markup-cost">Cost (UGX)</label>
+        <input id="markup-cost" type="number" step="0.01" placeholder="0" />
+        <label for="markup-rate">Markup %</label>
+        <input id="markup-rate" type="number" step="0.01" value="25" />
+        <button type="submit">Calculate</button>
+      </form>
+      <div id="markup-result" class="result-box"></div>
+    {% elif feature_id == 'forecast' %}
+      <form id="forecast-form" class="receipt-form">
+        <label for="forecast-revenue">Current Revenue (UGX)</label>
+        <input id="forecast-revenue" type="number" step="0.01" placeholder="0" />
+        <label for="forecast-growth">Growth % per month</label>
+        <input id="forecast-growth" type="number" step="0.01" value="10" />
+        <label for="forecast-months">Months</label>
+        <input id="forecast-months" type="number" value="6" />
+        <button type="submit">Forecast</button>
+      </form>
+      <div id="forecast-result" class="result-box"></div>
+    {% elif feature_id == 'invoice-estimate' %}
+      <form id="estimate-form" class="receipt-form">
+        <label for="estimate-client">Client</label>
+        <input id="estimate-client" type="text" placeholder="Client name" />
+        <label for="estimate-item">Item / Service</label>
+        <input id="estimate-item" type="text" placeholder="Description" />
+        <label for="estimate-qty">Quantity</label>
+        <input id="estimate-qty" type="number" value="1" />
+        <label for="estimate-unit">Unit Price (UGX)</label>
+        <input id="estimate-unit" type="number" step="0.01" value="0" />
+        <button type="submit">Preview</button>
+      </form>
+      <div id="estimate-result" class="result-box"></div>
+    {% elif feature_id == 'gst' %}
+      <form id="gst-form" class="receipt-form">
+        <label for="gst-amount">Amount (UGX)</label>
+        <input id="gst-amount" type="number" step="0.01" placeholder="0" />
+        <label for="gst-rate">GST %</label>
+        <input id="gst-rate" type="number" step="0.01" value="18" />
+        <button type="submit">Calculate</button>
+      </form>
+      <div id="gst-result" class="result-box"></div>
+    {% elif feature_id == 'vat' %}
+      <form id="vat-form" class="receipt-form">
+        <label for="vat-amount">Amount (UGX)</label>
+        <input id="vat-amount" type="number" step="0.01" placeholder="0" />
+        <label for="vat-rate">VAT %</label>
+        <input id="vat-rate" type="number" step="0.01" value="20" />
+        <label for="vat-mode">Mode</label>
+        <select id="vat-mode">
+          <option value="exclusive">Exclusive</option>
+          <option value="inclusive">Inclusive</option>
+        </select>
+        <button type="submit">Calculate</button>
+      </form>
+      <div id="vat-result" class="result-box"></div>
+    {% elif feature_id == 'paycheck' %}
+      <form id="paycheck-form" class="receipt-form">
+        <label for="paycheck-gross">Gross Salary (UGX)</label>
+        <input id="paycheck-gross" type="number" step="0.01" placeholder="0" />
+        <label for="paycheck-tax">Tax %</label>
+        <input id="paycheck-tax" type="number" step="0.01" value="20" />
+        <label for="paycheck-deductions">Deductions (UGX)</label>
+        <input id="paycheck-deductions" type="number" step="0.01" value="0" />
+        <button type="submit">Calculate</button>
+      </form>
+      <div id="paycheck-result" class="result-box"></div>
+    {% elif feature_id == 'flatrate' %}
+      <form id="flatrate-form" class="receipt-form">
+        <label for="flatrate-turnover">Annual Turnover (UGX)</label>
+        <input id="flatrate-turnover" type="number" step="0.01" placeholder="0" />
+        <label for="flatrate-rate">Flat Rate %</label>
+        <input id="flatrate-rate" type="number" step="0.01" value="10" />
+        <button type="submit">Calculate</button>
+      </form>
+      <div id="flatrate-result" class="result-box"></div>
+    {% elif feature_id == 'corp' %}
+      <form id="corp-form" class="receipt-form">
+        <label for="corp-profit">Profit (UGX)</label>
+        <input id="corp-profit" type="number" step="0.01" placeholder="0" />
+        <label for="corp-rate">Tax Rate %</label>
+        <input id="corp-rate" type="number" step="0.01" value="19" />
+        <button type="submit">Calculate</button>
+      </form>
+      <div id="corp-result" class="result-box"></div>
+    {% elif feature_id == 'furlough' %}
+      <form id="furlough-form" class="receipt-form">
+        <label for="furlough-hours">Hours</label>
+        <input id="furlough-hours" type="number" step="0.01" placeholder="0" />
+        <label for="furlough-wage">Hourly Wage (UGX)</label>
+        <input id="furlough-wage" type="number" step="0.01" placeholder="0" />
+        <label for="furlough-percent">Claim %</label>
+        <input id="furlough-percent" type="number" step="0.01" value="80" />
+        <button type="submit">Calculate</button>
+      </form>
+      <div id="furlough-result" class="result-box"></div>
+    {% elif feature_id == 'incometax' %}
+      <form id="incometax-form" class="receipt-form">
+        <label for="incometax-salary">Annual Income (UGX)</label>
+        <input id="incometax-salary" type="number" step="0.01" placeholder="0" />
+        <button type="submit">Estimate</button>
+      </form>
+      <div id="incometax-result" class="result-box"></div>
+    {% elif feature_id == 'projectestimate' %}
+      <form id="projectestimate-form" class="receipt-form">
+        <label for="estimate-hours">Hours</label>
+        <input id="estimate-hours" type="number" step="0.01" placeholder="0" />
+        <label for="estimate-rate">Hourly Rate (UGX)</label>
+        <input id="estimate-rate" type="number" step="0.01" placeholder="0" />
+        <label for="estimate-expenses">Other Expenses (UGX)</label>
+        <input id="estimate-expenses" type="number" step="0.01" value="0" />
+        <label for="estimate-margin">Margin %</label>
+        <input id="estimate-margin" type="number" step="0.01" value="20" />
+        <button type="submit">Calculate</button>
+      </form>
+      <div id="projectestimate-result" class="result-box"></div>
+    {% elif feature_id == 'w9' %}
+      <form id="w9-form" class="receipt-form">
+        <label for="w9-name">Name</label>
+        <input id="w9-name" type="text" placeholder="Contractor name" />
+        <label for="w9-address">Address</label>
+        <input id="w9-address" type="text" placeholder="Address" />
+        <label for="w9-tin">TIN</label>
+        <input id="w9-tin" type="text" placeholder="TIN" />
+        <button type="submit">Preview</button>
+      </form>
+      <div id="w9-result" class="result-box"></div>
+    {% elif feature_id == 'payslip' %}
+      <form id="payslip-form" class="receipt-form">
+        <label for="payslip-name">Employee Name</label>
+        <input id="payslip-name" type="text" placeholder="Employee name" />
+        <label for="payslip-gross">Gross Pay (UGX)</label>
+        <input id="payslip-gross" type="number" step="0.01" placeholder="0" />
+        <label for="payslip-deductions">Deductions (UGX)</label>
+        <input id="payslip-deductions" type="number" step="0.01" value="0" />
+        <button type="submit">Preview</button>
+      </form>
+      <div id="payslip-result" class="result-box"></div>
+    {% elif feature_id == 'nps' %}
+      <form id="nps-form" class="receipt-form">
+        <label for="nps-promoters">Promoters</label>
+        <input id="nps-promoters" type="number" value="0" />
+        <label for="nps-passives">Passives</label>
+        <input id="nps-passives" type="number" value="0" />
+        <label for="nps-detractors">Detractors</label>
+        <input id="nps-detractors" type="number" value="0" />
+        <button type="submit">Calculate</button>
+      </form>
+      <div id="nps-result" class="result-box"></div>
+    {% elif feature_id == 'eps' %}
+      <form id="eps-form" class="receipt-form">
+        <label for="eps-profit">Net Profit (UGX)</label>
+        <input id="eps-profit" type="number" step="0.01" placeholder="0" />
+        <label for="eps-shares">Total Shares</label>
+        <input id="eps-shares" type="number" step="1" placeholder="0" />
+        <button type="submit">Calculate</button>
+      </form>
+      <div id="eps-result" class="result-box"></div>
+    {% elif feature_id == 'gratuity' %}
+      <form id="gratuity-form" class="receipt-form">
+        <label for="gratuity-salary">Monthly Salary (UGX)</label>
+        <input id="gratuity-salary" type="number" step="0.01" placeholder="0" />
+        <label for="gratuity-years">Years of Service</label>
+        <input id="gratuity-years" type="number" step="0.1" placeholder="0" />
+        <button type="submit">Calculate</button>
+      </form>
+      <div id="gratuity-result" class="result-box"></div>
+    {% elif feature_id == 'bonus' %}
+      <form id="bonus-form" class="receipt-form">
+        <label for="bonus-salary">Salary (UGX)</label>
+        <input id="bonus-salary" type="number" step="0.01" placeholder="0" />
+        <label for="bonus-rate">Bonus Rate %</label>
+        <input id="bonus-rate" type="number" step="0.01" value="8.33" />
+        <button type="submit">Calculate</button>
+      </form>
+      <div id="bonus-result" class="result-box"></div>
+    {% elif feature_id == 'hra' %}
+      <form id="hra-form" class="receipt-form">
+        <label for="hra-salary">Basic Salary (UGX)</label>
+        <input id="hra-salary" type="number" step="0.01" placeholder="0" />
+        <label for="hra-amount">HRA Received (UGX)</label>
+        <input id="hra-amount" type="number" step="0.01" placeholder="0" />
+        <label for="hra-rent">Rent Paid (UGX)</label>
+        <input id="hra-rent" type="number" step="0.01" placeholder="0" />
+        <label for="hra-city">City Type</label>
+        <select id="hra-city">
+          <option value="metro">Metro</option>
+          <option value="nonmetro">Non-metro</option>
+        </select>
+        <button type="submit">Calculate</button>
+      </form>
+      <div id="hra-result" class="result-box"></div>
+    {% else %}
+      <div class="receipt-preview">
+        <p>Feature not found. Return to the sidebar and choose another tool.</p>
+      </div>
+    {% endif %}
+    </div>
+
+    <aside class="feature-help-panel">
+      <div class="section-title">How this helps your business</div>
+      <p>{{ feature_help }}</p>
+      {% if feature_benefits %}
+        <ul>
+          {% for benefit in feature_benefits %}
+            <li>{{ benefit }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </aside>
+  </div>
+
+  <div class="tool-actions">
+    <button id="download-{{ feature_id }}" type="button" class="button-secondary">Download Result</button>
+    <button id="print-{{ feature_id }}" type="button" class="button-primary">Print Result</button>
+  </div>
+</section>
+{% endblock %}

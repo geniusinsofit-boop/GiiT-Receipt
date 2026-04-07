@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Receipt{% endblock %}
+
+{% block content %}
+<section class="panel card">
+  <div class="section-header">
+    <div>
+      <h2>Edit Receipt</h2>
+      <p>Update receipt details and save changes to your records.</p>
+      <p><strong>{{ receipt.receipt_no }}</strong> · {{ receipt.created_at }}</p>
+    </div>
+  </div>
+
+  <form method="post" class="receipt-form">
+    <label for="name">Client Name</label>
+    <input id="name" name="name" type="text" value="{{ receipt.name }}" required />
+
+    <label for="phone">Phone</label>
+    <input id="phone" name="phone" type="text" value="{{ receipt.phone }}" />
+
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" value="{{ receipt.email }}" />
+
+    <label for="created_at">Date</label>
+    <input id="created_at" name="created_at" type="date" value="{{ receipt.created_at[:10] if receipt.created_at else '' }}" />
+
+    <label for="program">Program / Course</label>
+      {% for option in ["Problem-Solving and Critical Thinking", "Coding and Puzzle-Solving", "Design Thinking and Creativity", "Innovation and Creativity", "Computer Basics for Beginners", "AI for Kids", "Scratch Programming for Beginners", "HTML & CSS for Beginners", "JavaScript for Beginners", "Python for Beginners", "Python for Data Science", "Python for Machine Learning", "React Development", "AI Fundamentals", "Mobile App Development", "Story Telling for Kids", "Python Comprehensive Program", "Full Stack Web Development", "AI & Machine Learning Comprehensive", "Python Full Stack Master Program", "Full Stack Web Development Master", "AI & Machine Learning Master Program", "Mobile Development Master Program", "Introduction to Artificial Intelligence and Machine Learning with Mblock", "Other"] %}
+      <option value="{{ option }}" {% if receipt.program == option %}selected{% endif %}>{{ option }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="payment_method">Payment Method</label>
+    <select id="payment_method" name="payment_method">
+      {% for option in ["Cash", "Mobile Money", "Bank Transfer", "Card"] %}
+      <option value="{{ option }}" {% if receipt.payment_method == option %}selected{% endif %}>{{ option }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="amount">Amount to be paid (UGX)</label>
+    <input id="amount" name="amount" type="number" step="0.01" value="{{ receipt.amount }}" required />
+
+    <label for="amount_paid">Amount Paid (UGX)</label>
+    <input id="amount_paid" name="amount_paid" type="number" step="0.01" value="{{ receipt.amount_paid if receipt.amount_paid is not none else '' }}" placeholder="0.00" />
+
+    <label for="balance">Balance (UGX)</label>
+    <input id="balance" name="balance" type="number" step="0.01" value="{{ receipt.balance if receipt.balance is not none else '' }}" placeholder="0.00" />
+
+    <button type="submit" class="button-primary">Save Changes</button>
+  </form>
+
+  <div class="action-buttons">
+    <a href="{{ url_for('download_receipt', receipt_id=receipt.id) }}" class="button-secondary">Download PDF</a>
+    <a href="{{ url_for('receipts') }}" class="button-secondary">Back to Records</a>
+    <form class="inline-form" method="post" action="{{ url_for('delete_receipt', receipt_id=receipt.id) }}" onsubmit="return confirm('Delete this receipt?');">
+      <button type="submit" class="button-danger">Delete Receipt</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

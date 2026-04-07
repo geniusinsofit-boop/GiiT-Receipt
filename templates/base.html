@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}GiiT Receipt App{% endblock %}</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="sidebar-logo">G</div>
+          <div>
+            <h2>GiiT Finance</h2>
+            <p>Tools, receipts, and reporting</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="{{ url_for('dashboard') }}" class="{% if active_page == 'dashboard' %}active{% endif %}">Dashboard</a>
+          <a href="{{ url_for('receipt_generator') }}" class="{% if active_page == 'receipt_generator' %}active{% endif %}">Receipt Generator</a>
+          <a href="{{ url_for('receipts') }}" class="{% if active_page == 'receipts' %}active{% endif %}">Receipt Records</a>
+          <a href="{{ url_for('books') }}" target="_blank" rel="noopener noreferrer" class="{% if active_page == 'books' %}active{% endif %}">GiiT Books</a>
+
+          <div class="sidebar-section">
+            <div class="sidebar-section-title">Calculators</div>
+            <a href="{{ url_for('feature', feature_id='markup') }}">Markup</a>
+            <a href="{{ url_for('feature', feature_id='forecast') }}">Revenue Forecast</a>
+            <a href="{{ url_for('feature', feature_id='invoice-estimate') }}">Invoice / Estimate</a>
+            <a href="{{ url_for('feature', feature_id='gst') }}">India GST</a>
+            <a href="{{ url_for('feature', feature_id='vat') }}">UK VAT</a>
+            <a href="{{ url_for('feature', feature_id='flatrate') }}">UK Flat Rate</a>
+            <a href="{{ url_for('feature', feature_id='corp') }}">Corporation Tax</a>
+            <a href="{{ url_for('feature', feature_id='furlough') }}">Furlough</a>
+            <a href="{{ url_for('feature', feature_id='incometax') }}">Income Tax</a>
+            <a href="{{ url_for('feature', feature_id='paycheck') }}">Paycheck</a>
+            <a href="{{ url_for('feature', feature_id='projectestimate') }}">Project Cost</a>
+            <a href="{{ url_for('feature', feature_id='hra') }}">HRA Exemption</a>
+            <a href="{{ url_for('feature', feature_id='nps') }}">NPS</a>
+            <a href="{{ url_for('feature', feature_id='eps') }}">EPS Pension</a>
+            <a href="{{ url_for('feature', feature_id='gratuity') }}">Gratuity</a>
+            <a href="{{ url_for('feature', feature_id='bonus') }}">Bonus</a>
+          </div>
+
+          <div class="sidebar-section">
+            <div class="sidebar-section-title">Builders</div>
+            <a href="{{ url_for('feature', feature_id='invoice-estimate') }}">Invoice / Estimate</a>
+            <a href="{{ url_for('feature', feature_id='w9') }}">Form W-9</a>
+            <a href="{{ url_for('feature', feature_id='payslip') }}">Payslip</a>
+          </div>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="flash-messages">
+              {% for category, message in messages %}
+                <div class="flash-message flash-{{ category }}">{{ message }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        {% block content %}
+        {% endblock %}
+      </main>
+    </div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

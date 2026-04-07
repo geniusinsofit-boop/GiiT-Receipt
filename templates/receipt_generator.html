@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}GiiT Receipt Generator{% endblock %}
+
+{% block content %}
+<div class="receipt-generator-layout">
+  <section class="panel card receipt-panel">
+    <div class="section-header">
+      <div>
+        <h2>Receipt Generator</h2>
+        <p>Create branded, downloadable GiiT receipts with automatic numbering.</p>
+      </div>
+    </div>
+
+    <form action="/generate" method="post" class="receipt-form receipt-form-compact">
+      <label for="name">Client Name</label>
+      <input id="name" name="name" type="text" required />
+
+      <label for="phone">Phone</label>
+      <input id="phone" name="phone" type="text" placeholder="+256 7XX XXX XXX" />
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" placeholder="client@example.com" />
+
+      <label for="program">Program / Course</label>
+      <select id="program" name="program">
+        <option value="Problem-Solving and Critical Thinking">Problem-Solving and Critical Thinking</option>
+        <option value="Coding and Puzzle-Solving">Coding and Puzzle-Solving</option>
+        <option value="Design Thinking and Creativity">Design Thinking and Creativity</option>
+        <option value="Innovation and Creativity">Innovation and Creativity</option>
+        <option value="Computer Basics for Beginners">Computer Basics for Beginners</option>
+        <option value="AI for Kids">AI for Kids</option>
+        <option value="Scratch Programming for Beginners">Scratch Programming for Beginners</option>
+        <option value="HTML & CSS for Beginners">HTML & CSS for Beginners</option>
+        <option value="JavaScript for Beginners">JavaScript for Beginners</option>
+        <option value="Python for Beginners">Python for Beginners</option>
+        <option value="Python for Data Science">Python for Data Science</option>
+        <option value="Python for Machine Learning">Python for Machine Learning</option>
+        <option value="React Development">React Development</option>
+        <option value="AI Fundamentals">AI Fundamentals</option>
+        <option value="Mobile App Development">Mobile App Development</option>
+        <option value="Story Telling for Kids">Story Telling for Kids</option>
+        <option value="Python Comprehensive Program">Python Comprehensive Program</option>
+        <option value="Full Stack Web Development">Full Stack Web Development</option>
+        <option value="AI & Machine Learning Comprehensive">AI & Machine Learning Comprehensive</option>
+        <option value="Python Full Stack Master Program">Python Full Stack Master Program</option>
+        <option value="Full Stack Web Development Master">Full Stack Web Development Master</option>
+        <option value="AI & Machine Learning Master Program">AI & Machine Learning Master Program</option>
+        <option value="Mobile Development Master Program">Mobile Development Master Program</option>
+        <option value="Introduction to Artificial Intelligence and Machine Learning with Mblock">Introduction to Artificial Intelligence and Machine Learning with Mblock</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label for="payment_method">Payment Method</label>
+      <select id="payment_method" name="payment_method">
+        <option value="Cash">Cash</option>
+        <option value="Mobile Money">Mobile Money</option>
+        <option value="Bank Transfer">Bank Transfer</option>
+        <option value="Card">Card</option>
+      </select>
+
+      <label for="created_at">Date</label>
+      <input id="created_at" name="created_at" type="date" value="{{ current_date }}" />
+
+      <label for="amount">Amount to be paid (UGX)</label>
+      <input id="amount" name="amount" type="number" step="0.01" required />
+
+      <label for="amount_paid">Amount Paid (UGX)</label>
+      <input id="amount_paid" name="amount_paid" type="number" step="0.01" placeholder="0.00" />
+
+      <label for="balance">Balance (UGX)</label>
+      <input id="balance" name="balance" type="number" step="0.01" placeholder="0.00" />
+
+      <button type="submit">Save Receipt</button>
+    </form>
+  </section>
+
+  <aside class="panel card receipt-settings-panel">
+    <div class="section-header">
+      <div>
+        <h2>Receipt Settings</h2>
+        <p>Customize the printed receipt appearance and output options.</p>
+      </div>
+    </div>
+
+    <form class="receipt-form receipt-form-compact" id="receipt-settings-form">
+      <label for="copies">Number of Copies</label>
+      <input id="copies" name="copies" type="number" min="1" value="1" />
+
+      <label for="logo">Company Logo</label>
+      <input id="logo" name="logo" type="file" accept="image/*" />
+
+      <label for="font_type">Font Family</label>
+      <select id="font_type" name="font_type">
+        <option value="Arial">Arial</option>
+        <option value="Helvetica">Helvetica</option>
+        <option value="Times New Roman">Times New Roman</option>
+        <option value="Georgia">Georgia</option>
+      </select>
+
+      <label for="font_size">Font Size</label>
+      <input id="font_size" name="font_size" type="number" min="8" max="24" value="12" />
+
+      <label for="font_color">Font Color</label>
+      <input id="font_color" name="font_color" type="color" value="#0f172a" />
+
+      <button type="button" class="button-primary">Apply Settings</button>
+    </form>
+  </aside>
+</div>
+{% endblock %}

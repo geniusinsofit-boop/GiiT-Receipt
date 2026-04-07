@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}GiiT Dashboard{% endblock %}
+
+{% block content %}
+<section class="panel card dashboard-panel">
+  <div class="section-header">
+    <div>
+      <h2>GiiT Dashboard</h2>
+      <p>Live insights from generated receipts and business metrics.</p>
+    </div>
+  </div>
+
+  <div class="summary-grid">
+    <div class="summary-card">
+      <h3>Total Receipts</h3>
+      <p>{{ total_count }}</p>
+    </div>
+    <div class="summary-card">
+      <h3>Total Revenue</h3>
+      <p>UGX {{ "%.2f" | format(total_revenue) }}</p>
+    </div>
+    <div class="summary-card">
+      <h3>Average Ticket</h3>
+      <p>UGX {{ "%.2f" | format(avg_amount) }}</p>
+    </div>
+  </div>
+
+  <div class="table-panel">
+    <h3>Top Programs</h3>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Program</th><th>Receipts</th></tr>
+        </thead>
+        <tbody>
+          {% for program, count in top_programs %}
+          <tr><td>{{ program }}</td><td>{{ count }}</td></tr>
+          {% else %}
+          <tr><td colspan="2">No program data yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="table-panel">
+    <h3>Recent Receipts</h3>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Receipt No</th><th>Client</th><th>Amount</th><th>Date</th></tr>
+        </thead>
+        <tbody>
+          {% for receipt_no, name, amount, created_at in recent_receipts %}
+          <tr>
+            <td>{{ receipt_no }}</td>
+            <td>{{ name }}</td>
+            <td>UGX {{ "%.2f" | format(amount) }}</td>
+            <td>{{ created_at }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="4">No receipts have been generated yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="panel card tools-panel">
+  <div class="section-header">
+    <div>
+      <h2>GiiT Finance & Payroll Toolkit</h2>
+      <p>Built-in tools for pricing, payroll, taxes, invoices, and financial planning.</p>
+    </div>
+    <a href="{{ url_for('all_features') }}" class="btn btn-primary">View all our features</a>
+  </div>
+
+  <div class="tool-grid">
+    {% for feature_id, feature_info in features.items() %}
+    <article class="tool-card">
+      <h4>{{ feature_info.title }}</h4>
+      <p>{{ feature_info.description }}</p>
+      <a href="{{ url_for('feature', feature_id=feature_id) }}" class="btn btn-secondary">Use Tool</a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

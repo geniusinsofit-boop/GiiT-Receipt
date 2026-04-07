@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GiiT Books | {{ section_title }}</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="books-shell">
+      <aside class="books-sidebar">
+        <div class="books-brand">
+          <div class="books-brand-icon">B</div>
+          <div>
+            <h2>GiiT Books</h2>
+            <p>Accounting and business ledgers</p>
+          </div>
+        </div>
+
+        <div class="books-features-link">
+          <a href="{{ url_for('all_features') }}" class="btn btn-primary">All Features</a>
+        </div>
+
+        <nav class="books-nav">
+          {% for group in sections %}
+            <div class="section-title">{{ group.category }}</div>
+            {% for item in group['items'] %}
+              <a href="{{ url_for('books_section', section=item.id) }}" class="{% if active_section == item.id %}active{% endif %}">{{ item.name }}</a>
+            {% endfor %}
+          {% endfor %}
+        </nav>
+      </aside>
+
+      <main class="books-main">
+        <div class="books-topbar">
+          <div class="books-title-group">
+            <h1>{{ section_title }}</h1>
+            <p>
+              {% if active_section == 'home' %}
+                Monitor sales, receivables, payables and cash flow from one dashboard.
+              {% elif active_section == 'items' %}
+                Define products and services for invoices, estimates, and sales orders.
+              {% elif active_section == 'inventory' %}
+                Track stock levels, manage inventory items, and monitor product availability.
+              {% elif active_section == 'banking' %}
+                Track banking transactions, deposits, and withdrawals.
+              {% elif active_section == 'bank-reconciliation' %}
+                Match bank statements with your accounting records for accurate financial tracking.
+              {% elif active_section == 'customers' %}
+                Manage customer contacts and company relationships.
+              {% elif active_section in ['estimates', 'retainer-invoices', 'sales-orders', 'invoices', 'credit-notes'] %}
+                Create and manage sales documents for customers and transactions.
+              {% elif active_section == 'receivables' %}
+                Track outstanding customer payments and manage accounts receivable.
+              {% elif active_section == 'purchases' %}
+                Create and manage purchase orders and vendor transactions.
+              {% elif active_section == 'payables' %}
+                Manage vendor bills and track accounts payable obligations.
+              {% elif active_section == 'time-tracking' %}
+                Log work hours and calculate billable time for projects.
+              {% elif active_section == 'projects-accounting' %}
+                Track project costs, revenues, and profitability across all business projects.
+              {% elif active_section == 'accountant' %}
+                View financial summaries and bookkeeping totals for the business.
+              {% elif active_section == 'reports' %}
+                Generate summary performance data and business health reports.
+              {% elif active_section == 'tax-compliance' %}
+                Ensure compliance with tax regulations and manage tax filings.
+              {% elif active_section == 'workflow-automation' %}
+                Automate repetitive accounting tasks and streamline business processes.
+              {% elif active_section == 'customization' %}
+                Customize accounting workflows and adapt the system to your business needs.
+              {% elif active_section == 'integrations' %}
+                Connect with third-party apps and services for seamless data flow.
+              {% elif active_section == 'collaboration' %}
+                Share accounting data and collaborate with team members and advisors.
+              {% elif active_section == 'scale-globally' %}
+                Manage multi-currency transactions and international business operations.
+              {% elif active_section == 'accounting-across-devices' %}
+                Access your accounting data from any device, anywhere, anytime.
+              {% elif active_section == 'security-privacy' %}
+                Protect your financial data with enterprise-grade security and privacy controls.
+              {% elif active_section == 'documents' %}
+                Store and organize business documents with notes and categories.
+              {% else %}
+                A complete accounting workspace for your business.
+              {% endif %}
+            </p>
+          </div>
+          {% if active_section not in ['home', 'accountant', 'reports', 'receivables', 'payables', 'tax-compliance', 'workflow-automation', 'customization', 'integrations', 'collaboration', 'scale-globally', 'accounting-across-devices', 'security-privacy'] %}
+          <div class="books-top-actions">
+            <a href="{{ url_for('books_section', section=active_section) }}#new-record" class="books-button">Add New</a>
+          </div>
+          {% endif %}
+        </div>
+
+        {% if active_section == 'home' %}
+          <div class="books-card-grid">
+            <div class="books-card">
+              <h3>Total Receivables</h3>
+              <p>${{ '%.2f'|format(metrics.receivables or 0) }}</p>
+            </div>
+            <div class="books-card">
+              <h3>Total Payables</h3>
+              <p>${{ '%.2f'|format(metrics.payables or 0) }}</p>
+            </div>
+            <div class="books-card">
+              <h3>Cash Balance</h3>
+              <p>${{ '%.2f'|format(metrics.cash_balance or 0) }}</p>
+            </div>
+          </div>
+
+          <div class="books-overview">
+            <section class="books-overview-panel">
+              <div class="books-chart-placeholder">Cash Flow Chart</div>
+              <div class="books-chart-legend">
+                <div class="books-legend-item"><span>Items</span><strong>{{ metrics.items_count or 0 }}</strong></div>
+                <div class="books-legend-item"><span>Customers</span><strong>{{ metrics.customers_count or 0 }}</strong></div>
+              </div>
+            </section>
+
+            <aside class="books-summary-panel">
+              <div class="books-details-card">
+                <h4>Recent Invoices</h4>
+                <p>${{ '%.2f'|format(metrics.receivables or 0) }}</p>
+              </div>
+              <div class="books-details-card">
+                <h4>Recent Purchases</h4>
+                <p>${{ '%.2f'|format(metrics.payables or 0) }}</p>
+              </div>
+            </aside>
+          </div>
+
+          <section class="books-activity">
+            <h3>Recent Activity</h3>
+            <div class="books-activity-list">
+              {% for invoice in recent_activity.invoices %}
+                <div class="books-activity-item"><span>{{ invoice[0] }} • {{ invoice[1] }}</span><strong>${{ '%.2f'|format(invoice[2] or 0) }}</strong></div>
+              {% endfor %}
+              {% for purchase in recent_activity.purchases %}
+                <div class="books-activity-item"><span>{{ purchase[0] }} • {{ purchase[1] }}</span><strong>${{ '%.2f'|format(purchase[2] or 0) }}</strong></div>
+              {% endfor %}
+              {% if not recent_activity.invoices and not recent_activity.purchases %}
+                <div class="books-activity-item"><span>No activity yet</span><strong>$0.00</strong></div>
+              {% endif %}
+            </div>
+          </section>
+        {% elif active_section in ['accountant', 'reports'] %}
+          <div class="books-card-grid">
+            <div class="books-card">
+              <h3>Total Items</h3>
+              <p>{{ metrics.items_count or 0 }}</p>
+            </div>
+            <div class="books-card">
+              <h3>Total Customers</h3>
+              <p>{{ metrics.customers_count or 0 }}</p>
+            </div>
+            <div class="books-card">
+              <h3>Total Records</h3>
+              <p>{{ ((metrics.receivables or 0) + (metrics.payables or 0)) | round(0) }}</p>
+            </div>
+          </div>
+
+          <section class="books-activity">
+            <h3>Financial Summary</h3>
+            <div class="books-activity-list">
+              <div class="books-activity-item"><span>Receivables</span><strong>${{ '%.2f'|format(metrics.receivables or 0) }}</strong></div>
+              <div class="books-activity-item"><span>Payables</span><strong>${{ '%.2f'|format(metrics.payables or 0) }}</strong></div>
+              <div class="books-activity-item"><span>Cash Balance</span><strong>${{ '%.2f'|format(metrics.cash_balance or 0) }}</strong></div>
+            </div>
+          </section>
+        {% else %}
+          <div class="books-card-grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="books-card">
+              <h3>{{ section_title }} Overview</h3>
+              <p>Manage records and keep your books up to date.</p>
+            </div>
+            <div class="books-card">
+              <h3>Tip</h3>
+              <p>Use the form below to add new records, then review them in the table.</p>
+            </div>
+          </div>
+
+          <section class="books-section-list">
+            <div class="books-table-panel">
+              <h3>{{ section_title }} List</h3>
+              {% if data %}
+                <table class="books-table">
+                  <thead>
+                    <tr>
+                      {% for column in columns %}
+                        <th>{{ column.replace('_', ' ').title() }}</th>
+                      {% endfor %}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for row in data %}
+                      <tr>
+                        {% for column in columns %}
+                          <td>{{ row[column] }}</td>
+                        {% endfor %}
+                      </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              {% else %}
+                <div class="books-card">No records yet. Use the add form to create your first entry.</div>
+              {% endif %}
+            </div>
+
+            <div class="books-form-panel" id="new-record">
+              <h3>Add New {{ section_title if not section_title.endswith('s') else section_title[:-1] }}</h3>
+              <form action="{{ url_for('books_add', section=active_section) }}" method="post" enctype="multipart/form-data">
+                {% if active_section == 'items' %}
+                  <label>Name</label><input name="name" required />
+                  <label>SKU</label><input name="sku" />
+                  <label>Price</label><input name="price" type="number" step="0.01" />
+                {% elif active_section == 'banking' %}
+                  <label>Description</label><input name="description" required />
+                  <label>Type</label>
+                  <select name="transaction_type">
+                    <option value="Credit">Credit</option>
+                    <option value="Debit">Debit</option>
+                  </select>
+                  <label>Amount</label><input name="amount" type="number" step="0.01" required />
+                {% elif active_section == 'customers' %}
+                  <label>Name</label><input name="name" required />
+                  <label>Email</label><input name="email" type="email" />
+                  <label>Phone</label><input name="phone" />
+                  <label>Company</label><input name="company" />
+                {% elif active_section in ['estimates', 'retainer-invoices', 'sales-orders', 'invoices', 'credit-notes', 'purchases'] %}
+                  <label>Reference</label><input name="reference" required />
+                  <label>Customer</label><input name="customer" />
+                  {% if active_section == 'purchases' %}
+                    <label>Vendor</label><input name="vendor" />
+                  {% endif %}
+                  {% if active_section == 'credit-notes' %}
+                    <label>Reason</label><input name="reason" />
+                  {% endif %}
+                  <label>Total</label><input name="total" type="number" step="0.01" required />
+                  <label>Status</label>
+                  <select name="status">
+                    <option>Draft</option>
+                    <option>Sent</option>
+                    <option>Paid</option>
+                    <option>Overdue</option>
+                  </select>
+                {% elif active_section == 'time-tracking' %}
+                  <label>Description</label><input name="description" required />
+                  <label>Hours</label><input name="hours" type="number" step="0.1" required />
+                  <label>Rate</label><input name="rate" type="number" step="0.01" required />
+                {% elif active_section == 'documents' %}
+                  <label>Title</label><input name="title" required />
+                  <label>Type</label><input name="doc_type" />
+                  <label>File</label><input type="file" name="file" />
+                  <label>Notes</label><textarea name="notes"></textarea>
+                {% endif %}
+                <button type="submit" class="books-button">Save Record</button>
+              </form>
+            </div>
+          </section>
+        {% endif %}
+      </main>
+    </div>
+  </body>
+</html>

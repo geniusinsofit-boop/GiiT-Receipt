@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Receipt Preview{% endblock %}
+
+{% block content %}
+<section class="panel card receipt-preview">
+  <div class="receipt-header">
+    <div class="receipt-branding">
+      <div class="receipt-logo">
+        <img src="{{ logo_url }}" alt="GiiT Logo" />
+      </div>
+      <div>
+        <h1>GiiT</h1>
+        <p>Receipt Generator</p>
+      </div>
+    </div>
+    <div class="receipt-meta">
+      <span class="receipt-label">RECEIPT</span>
+      <div class="receipt-info">
+        <div><strong>Receipt #</strong> {{ receipt.receipt_no }}</div>
+        <div><strong>Date</strong> {{ receipt.created_at }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="receipt-top-grid">
+    <div class="company-block">
+      <p class="company-title">GiiT</p>
+      <p>National ICT Innovation Hub</p>
+      <p>Nakawa, Kampala, Uganda</p>
+      <p>support@giitlearn.com</p>
+    </div>
+
+    <div class="billing-block">
+      <p class="section-title">Bill To</p>
+      <p>{{ receipt.name }}</p>
+      {% if receipt.phone %}<p>{{ receipt.phone }}</p>{% endif %}
+      {% if receipt.email %}<p>{{ receipt.email }}</p>{% endif %}
+      <p>{{ receipt.program or 'Program Payment' }}</p>
+    </div>
+  </div>
+
+  <div class="receipt-table-panel">
+    <table class="receipt-table">
+      <thead>
+        <tr>
+          <th>Description</th>
+          <th>Qty</th>
+          <th>Rate</th>
+          <th>Tax</th>
+          <th>Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{ receipt.program or 'Course / Service' }}</td>
+          <td>1</td>
+          <td>UGX {{ "%.2f" | format(receipt.amount) }}</td>
+          <td>0%</td>
+          <td>UGX {{ "%.2f" | format(receipt.amount) }}</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="4">Sub Total</td>
+          <td>UGX {{ "%.2f" | format(receipt.amount) }}</td>
+        </tr>
+        <tr>
+          <td colspan="4">Tax</td>
+          <td>UGX 0.00</td>
+        </tr>
+        <tr>
+          <td colspan="4">Amount Paid</td>
+          <td>UGX {{ "%.2f" | format(receipt.amount_paid or 0) }}</td>
+        </tr>
+        <tr>
+          <td colspan="4">Balance</td>
+          <td>UGX {{ "%.2f" | format(receipt.balance or 0) }}</td>
+        </tr>
+        <tr class="total-row">
+          <td colspan="4">Total</td>
+          <td>UGX {{ "%.2f" | format(receipt.amount) }}</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <div class="receipt-actions">
+    <a href="{{ url_for('download_receipt', receipt_id=receipt.id) }}" class="button-primary">Download Receipt</a>
+    <button onclick="window.print()" class="button-secondary">Print Receipt</button>
+    {% if receipt.email %}
+    <form action="{{ url_for('share_receipt_email', receipt_id=receipt.id) }}" method="post" style="display:inline;">
+      <button type="submit" class="button-secondary">Share as PDF via Email</button>
+    </form>
+    {% else %}
+    <button class="button-secondary" disabled title="Add client email on the receipt to enable sharing">Share as PDF via Email</button>
+    {% endif %}
+    {% if whatsapp_phone %}
+    <a href="https://api.whatsapp.com/send?phone={{ whatsapp_phone }}&text={{ whatsapp_message|urlencode }}" target="_blank" class="button-secondary">Share via WhatsApp</a>
+    {% else %}
+    <button class="button-secondary" disabled title="Add client phone on the receipt to enable sharing">Share via WhatsApp</button>
+    {% endif %}
+    <a href="{{ url_for('receipts') }}" class="button-secondary">Back to Records</a>
+  </div>
+</section>
+{% endblock %}

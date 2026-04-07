@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}All Features - GiiT{% endblock %}
+
+{% block content %}
+<section class="panel card features-panel">
+  <div class="section-header">
+    <div>
+      <h2>All GiiT Features</h2>
+      <p>Comprehensive tools for business management, finance, and accounting.</p>
+    </div>
+  </div>
+
+  <div class="features-list">
+    {% for feature_id, feature_info in features.items() %}
+    <div class="feature-item">
+      <div class="feature-icon">
+        <span class="feature-number">{{ loop.index }}</span>
+      </div>
+      <div class="feature-content">
+        <h3>{{ feature_info.title }}</h3>
+        <p class="feature-description">{{ feature_info.description }}</p>
+        <div class="feature-benefits">
+          <h4>Key Benefits:</h4>
+          <ul>
+            {% for benefit in feature_info.benefits %}
+            <li>{{ benefit }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        <a href="{{ url_for('feature', feature_id=feature_id) }}" class="btn btn-primary">Try It Now</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
